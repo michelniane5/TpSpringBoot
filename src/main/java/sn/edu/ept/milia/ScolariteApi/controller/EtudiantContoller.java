@@ -1,10 +1,8 @@
 package sn.edu.ept.milia.ScolariteApi.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.services.EtudiantService;
 
@@ -18,6 +16,10 @@ public class EtudiantContoller {
 
     private final EtudiantService etudiantService;
 
+    @Operation(
+            summary = "Liste les étudiants",
+            description = "Retourne la liste de tous les etudiants de l'ecole"
+    )
     @GetMapping
     public List<Etudiant> getAll(){
         return etudiantService.getAllEtudiants();
@@ -31,5 +33,15 @@ public class EtudiantContoller {
             return  etudiant;
         }
         return null;
+    }
+
+    @PostMapping
+    public void createEtudiant(@RequestBody Etudiant e){
+        etudiantService.create(e);
+    }
+
+    @PutMapping
+    public void modifEtudiant(@RequestBody Etudiant e){
+        etudiantService.update(e);
     }
 }

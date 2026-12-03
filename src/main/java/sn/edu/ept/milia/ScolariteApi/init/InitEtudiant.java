@@ -1,6 +1,7 @@
 package sn.edu.ept.milia.ScolariteApi.init;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
@@ -14,10 +15,14 @@ import java.time.LocalDateTime;
 @Component
 public class InitEtudiant implements CommandLineRunner {
 
+    @Value("${scalirite.responsable.email}")
+    private String emailScolarite;
+
     private final EtudiantRepository etudiantRepository;
 
     @Override
     public void run(String... args) throws Exception {
+        System.out.println("emailScolarité="+emailScolarite);
 
         long nbEtudiants=etudiantRepository.count();
         System.out.println("nbre etudiant en base "+nbEtudiants);

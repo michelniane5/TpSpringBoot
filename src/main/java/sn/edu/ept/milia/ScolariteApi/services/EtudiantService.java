@@ -22,4 +22,12 @@ public class EtudiantService {
         return etudiantRepository.findById(id);
     }
 
+
+    public void create(Etudiant e) {
+        etudiantRepository.save(e);
+    }
+
+    public void update(Etudiant e) {
+        etudiantRepository.save(e);
+    }
 }
