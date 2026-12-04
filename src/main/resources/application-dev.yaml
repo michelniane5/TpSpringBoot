@@ -1,4 +1,6 @@
 
+tests:
+  nbEtudiants: 100
 
 scalirite:
   responsable:
