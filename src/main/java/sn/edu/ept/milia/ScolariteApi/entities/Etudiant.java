@@ -47,4 +47,10 @@ public class Etudiant {
 
     private LocalDateTime dateModification;
 
+    private Boolean isSenegalais;
+
+    @Override
+    public String toString() {
+        return "id="+id+" prenom:"+prenom+" senegalais="+isSenegalais+" genre="+genre;
+    }
 }

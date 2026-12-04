@@ -21,3 +21,9 @@ scalirite:
     prenom: Madame
     nom: Diallo
     email: mdiallo@ept.edu.sn
+logging:
+  level:
+    root: warn
+    sn:
+      edu:
+        ept: trace
